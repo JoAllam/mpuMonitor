@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>ESP32 Remote Monitor</title>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-database.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background-color: #f0f0f0;
+    }
+
+    .container {
+      margin-top: 50px;
+      background: white;
+      padding: 20px;
+      display: inline-block;
+      border-radius: 10px;
+      box-shadow: 0 0 10px #aaa;
+    }
+
+    .reading {
+      font-size: 24px;
+      margin: 10px 0;
+    }
+
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>ESP32 MPU Monitor</h2>
+    <div class="reading">AccelX: <span id="accelX">--</span> m/s^2</div>
+    <br>
+    <div class="reading">AccelY: <span id="accelY">--</span> m/s^2</div>
+    <br>
+    <div class="reading">AccelZ: <span id="accelZ">--</span> m/s^2</div>
+    <br>
+    <div class="reading">GyroX: <span id="gyroX">--</span> rad/s</div>
+    <br>
+    <div class="reading">GyroY: <span id="gyroY">--</span> rad/s</div>
+    <br>
+    <div class="reading">GyroZ: <span id="gyroZ">--</span> rad/s</div>
+  </div>
+
+  <script type="module">
+    // Import Firebase functions
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.2/firebase-app.js";
+    import { getDatabase, ref, onValue, set } from "https://www.gstatic.com/firebasejs/9.22.2/firebase-database.js";
+ 
+    const firebaseConfig = {
+      apiKey: "AIzaSyDSpzdYeZwdByxnbGKS6f_mtzXZ873nEe0",
+      authDomain: "gyroo-6b9b7.firebaseapp.com",
+      databaseURL: "https://gyroo-6b9b7-default-rtdb.firebaseio.com/",
+      projectId: "gyroo-6b9b7",
+      storageBucket: "gyroo-6b9b7.firebasestorage.app",
+      messagingSenderId: "239091300028",
+      appId: "1:239091300028:web:84ad384e45e77fe215a38e"
+    };
+ 
+    // Init Firebase
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+ 
+    // UI elements
+    const accelX = document.getElementById('accelX');
+    const accelY = document.getElementById('accelY');
+    const accelZ = document.getElementById('accelZ');
+    const gyroX = document.getElementById('gyroX');
+    const gyroY = document.getElementById('gyroY');
+    const gyroZ = document.getElementById('gyroZ');
+
+ 
+    // Listen for acceleration
+    onValue(ref(db, '/gyro/accelX'), snapshot => {
+      const val = snapshot.val();
+      accelX.textContent = val !== null ? val : "--";
+    });
+    onValue(ref(db, '/gyro/accelY'), snapshot => {
+      const val = snapshot.val();
+      accelY.textContent = val !== null ? val : "--";
+    });
+    onValue(ref(db, '/gyro/accelZ'), snapshot => {
+      const val = snapshot.val();
+      accelZ.textContent = val !== null ? val : "--";
+    });
+ 
+    // Listen for Gyro
+    onValue(ref(db, '/gyro/gyroX'), snapshot => {
+      const val = snapshot.val();
+      gyroX.textContent = val !== null ? val : "--";
+    });
+    onValue(ref(db, '/gyro/gyroY'), snapshot => {
+      const val = snapshot.val();
+      gyroY.textContent = val !== null ? val : "--";
+    });
+    onValue(ref(db, '/gyro/gyroZ'), snapshot => {
+      const val = snapshot.val();
+      gyroZ.textContent = val !== null ? val : "--";
+    });
+  </script>  
+</body>
+</html>
